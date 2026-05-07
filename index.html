@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Chương 2 — GINO 1 建設 | Anh Trọng Dạy Gino</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b3e;
+  --navy2: #162244;
+  --gold: #e8a000;
+  --gold2: #ffc340;
+  --red: #c0392b;
+  --green: #1a7a4a;
+  --teal: #0e7c7b;
+  --white: #f8f5ef;
+  --cream: #f0ead8;
+  --gray: #8a8a8a;
+  --light: #ececec;
+  --card-bg: #ffffff;
+  --shadow: 0 4px 24px rgba(13,27,62,0.13);
+  --shadow-lg: 0 8px 40px rgba(13,27,62,0.18);
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  background: var(--cream);
+  color: var(--navy);
+  min-height: 100vh;
+}
+
+/* ══ HEADER ══ */
+.header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  gap: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.logo-text h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: 0.3px;
+}
+.logo-text p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+.header-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 4px;
+}
+.htab {
+  padding: 8px 20px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.htab:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+.htab.active {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(232,160,0,0.4);
+}
+.htab .tab-icon { margin-right: 6px; }
+
+/* ══ PAGES ══ */
+.page { display: none; animation: fadeUp 0.35s ease; }
+.page.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══ PAGE HERO ══ */
+.page-hero {
+  background: var(--navy);
+  padding: 36px 40px 28px;
+  color: var(--white);
+  border-bottom: 3px solid var(--gold);
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: 14px;
+  opacity: 0.7;
+  font-style: italic;
+}
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.hstat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 8px 18px;
+  text-align: center;
+}
+.hstat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  color: var(--gold);
+  display: block;
+}
+.hstat-label {
+  font-size: 11px;
+  opacity: 0.65;
+  margin-top: 1px;
+}
+
+/* ══ CONTAINER ══ */
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+
+/* ══ VOCAB TABLE ══ */
+.section-group { margin-bottom: 40px; }
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--navy);
+}
+.group-num {
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+.group-title-jp {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.group-title-vn {
+  font-size: 13px;
+  color: var(--red);
+  font-style: italic;
+}
+
+.vocab-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.vocab-table thead {
+  background: var(--navy);
+  color: var(--white);
+}
+.vocab-table thead th {
+  padding: 11px 18px;
+  text-align: left;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.vocab-table thead th:first-child { width: 35%; }
+.vocab-table thead th:nth-child(2) { width: 30%; }
+.vocab-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+}
+.vocab-table tbody tr:last-child { border-bottom: none; }
+.vocab-table tbody tr:hover { background: #fffbf0; }
+.vocab-table tbody tr:nth-child(even) { background: #fafafa; }
+.vocab-table tbody tr:nth-child(even):hover { background: #fffbf0; }
+.vocab-table td {
+  padding: 10px 18px;
+  vertical-align: middle;
+}
+.cell-kanji {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+}
+.cell-reading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: #555;
+  background: #f5f5f5;
+  padding: 3px 10px !important;
+  border-radius: 4px;
+}
+.cell-meaning {
+  color: var(--red);
+  font-size: 13.5px;
+}
+
+ruby { ruby-align: center; }
+rt { font-size: 0.5em; color: #3949ab; font-weight: 400; }
+
+/* ══ NUMBERS SECTION ══ */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.num-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--navy);
+  transition: transform 0.2s;
+}
+.num-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.num-card.danger { border-top-color: var(--red); }
+.num-card.gold { border-top-color: var(--gold); }
+.num-card.green { border-top-color: var(--green); }
+.num-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+}
+.num-card.danger .num-val { color: var(--red); }
+.num-card.gold .num-val { color: var(--gold); }
+.num-card.green .num-val { color: var(--green); }
+.num-label { font-size: 11px; color: #666; margin-top: 3px; line-height: 1.3; }
+.num-vn { font-size: 11px; color: var(--red); margin-top: 2px; font-style: italic; }
+
+/* ══ SEARCH ══ */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  gap: 10px;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.search-bar:focus-within { border-color: var(--gold); }
+.search-bar span { color: var(--gray); font-size: 18px; }
+.search-bar input {
+  border: none;
+  outline: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  color: var(--navy);
+  flex: 1;
+  background: transparent;
+}
+.search-bar input::placeholder { color: var(--gray); }
+.search-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  white-space: nowrap;
+}
+
+/* ══ FLASHCARD ══ */
+.fc-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.fc-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--navy);
+  color: var(--gold);
+}
+.fc-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--navy);
+}
+.fc-progress-bar {
+  width: 140px;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.fc-progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+
+.card-stage {
+  perspective: 1200px;
+  margin: 0 auto 28px;
+  max-width: 600px;
+  height: 280px;
+  cursor: pointer;
+  user-select: none;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.card-stage.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.card-front {
+  background: var(--navy);
+  color: var(--white);
+}
+.card-back {
+  background: var(--gold);
+  color: var(--navy);
+  transform: rotateY(180deg);
+}
+.card-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 16px;
+}
+.card-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.card-reading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+.card-meaning {
+  font-size: 22px;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.card-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.55;
+}
+.card-flip-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  opacity: 0.4;
+  margin-top: 16px;
+  letter-spacing: 1px;
+}
+
+.fc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.nav-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  background: var(--card-bg);
+  color: var(--navy);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover { background: var(--navy); color: var(--gold); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.nav-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--navy);
+  min-width: 80px;
+  text-align: center;
+}
+.shuffle-btn {
+  padding: 9px 22px;
+  border-radius: 20px;
+  border: 2px solid var(--teal);
+  background: transparent;
+  color: var(--teal);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+.shuffle-btn:hover { background: var(--teal); color: white; }
+
+.known-unknown {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.ku-btn {
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ku-btn.known { background: var(--green); color: white; }
+.ku-btn.unknown { background: var(--red); color: white; }
+.ku-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.fc-score {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+}
+.score-known { color: var(--green); font-weight: 600; }
+.score-unknown { color: var(--red); font-weight: 600; }
+
+/* ══ TEST ══ */
+.test-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.test-select {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tmode-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 2px solid var(--navy);
+  background: transparent;
+  color: var(--navy);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tmode-btn.active, .tmode-btn:hover {
+  background: var(--navy); color: var(--gold);
+}
+.test-info {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gray);
+}
+.test-score-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 12px 20px;
+  box-shadow: var(--shadow);
+}
+.score-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+.score-display .s-correct { color: var(--green); font-weight: 700; }
+.score-display .s-wrong { color: var(--red); font-weight: 700; }
+.score-display .s-total { color: var(--gray); }
+.bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  border-radius: 4px;
+  transition: width 0.5s;
+}
+
+.q-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  margin-bottom: 18px;
+  transition: box-shadow 0.2s;
+  border-left: 4px solid var(--navy);
+}
+.q-card:hover { box-shadow: var(--shadow-lg); }
+.q-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.q-word {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.q-reading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 18px;
+}
+.q-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.q-choice {
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  background: #fafafa;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.q-choice:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: #f0ead8;
+}
+.q-choice.correct {
+  border-color: var(--green);
+  background: #e8f5e9;
+  color: var(--green);
+  font-weight: 700;
+}
+.q-choice.wrong {
+  border-color: var(--red);
+  background: #ffebee;
+  color: var(--red);
+  font-weight: 700;
+}
+.q-choice:disabled { cursor: default; }
+.q-feedback {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.ok { background: #e8f5e9; color: var(--green); border-left: 3px solid var(--green); }
+.q-feedback.no { background: #ffebee; color: var(--red); border-left: 3px solid var(--red); }
+
+/* Matching mode */
+.match-game {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.match-col h3 {
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+}
+.match-item {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  background: var(--card-bg);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.match-item:hover { border-color: var(--navy); background: #f0ead8; }
+.match-item.selected { border-color: var(--gold); background: #fff8e1; font-weight: 700; }
+.match-item.matched-ok { border-color: var(--green); background: #e8f5e9; color: var(--green); font-weight: 700; pointer-events: none; }
+.match-item.matched-wrong { border-color: var(--red); background: #ffebee; color: var(--red); }
+.match-item.jp-item { font-family: 'Noto Sans JP', sans-serif; font-size: 15px; }
+
+/* Fill blank mode */
+.fill-q {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--gold);
+}
+.fill-word {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.fill-reading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 14px;
+}
+.fill-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.fill-input {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fill-input:focus { border-color: var(--navy); }
+.fill-input.ok { border-color: var(--green); background: #e8f5e9; }
+.fill-input.no { border-color: var(--red); background: #ffebee; }
+.check-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.check-btn:hover { background: var(--gold); color: var(--navy); }
+.fill-answer { font-size: 13px; margin-top: 8px; padding: 6px 12px; border-radius: 6px; display: none; }
+.fill-answer.show { display: block; }
+.fill-answer.ok { background: #e8f5e9; color: var(--green); }
+.fill-answer.no { background: #ffebee; color: var(--red); }
+
+/* Drag mode */
+.drag-scene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+.drag-pool h3, .drag-targets h3 {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1.5px;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 6px;
+}
+.drag-item {
+  display: inline-block;
+  margin: 4px;
+  padding: 8px 14px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: grab;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.drag-item:hover { transform: scale(1.04); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.drag-item:active { cursor: grabbing; }
+.drag-slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.slot-label {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  min-width: 120px;
+}
+.slot-drop {
+  flex: 1;
+  min-height: 38px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 4px 10px;
+  transition: background 0.2s, border-color 0.2s;
+  font-size: 13px;
+  color: #aaa;
+  background: #fafafa;
+}
+.slot-drop.over { background: #fffbf0; border-color: var(--gold); }
+.slot-drop.filled { border-style: solid; border-color: #aaa; color: var(--navy); background: white; }
+.slot-drop.correct { border-color: var(--green); background: #e8f5e9; color: var(--green); font-weight: 700; }
+.slot-drop.incorrect { border-color: var(--red); background: #ffebee; color: var(--red); }
+
+/* Restart/action buttons */
+.action-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.act-btn {
+  padding: 11px 28px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.act-btn.primary { background: var(--navy); color: var(--gold); }
+.act-btn.secondary { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
+.act-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+/* Result banner */
+.result-banner {
+  text-align: center;
+  padding: 32px;
+  background: var(--navy);
+  border-radius: var(--radius);
+  color: var(--white);
+  margin-bottom: 24px;
+  display: none;
+}
+.result-banner.show { display: block; animation: fadeUp 0.4s ease; }
+.result-emoji { font-size: 48px; margin-bottom: 10px; }
+.result-score { font-family: 'JetBrains Mono', monospace; font-size: 36px; color: var(--gold); font-weight: 700; }
+.result-msg { font-size: 16px; margin-top: 6px; opacity: 0.8; font-style: italic; }
+
+/* Responsive */
+@media (max-width: 680px) {
+  .header-inner { padding: 10px 16px; flex-direction: column; align-items: flex-start; }
+  .htab { padding: 7px 12px; font-size: 12px; }
+  .page-hero { padding: 24px 20px; }
+  .container { padding: 20px 14px 48px; }
+  .q-choices { grid-template-columns: 1fr; }
+  .match-game, .drag-scene { grid-template-columns: 1fr; }
+  .hero-title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">🏗️</div>
+      <div class="logo-text">
+        <h1>Anh Trọng Dạy Gino</h1>
+        <p>GINO 1 建設 — CHƯƠNG 2</p>
+      </div>
+    </div>
+    <div class="header-tabs">
+      <button class="htab active" onclick="switchPage('vocab')"><span class="tab-icon">📋</span>Từ vựng</button>
+      <button class="htab" onclick="switchPage('flash')"><span class="tab-icon">🃏</span>Flashcard</button>
+      <button class="htab" onclick="switchPage('test')"><span class="tab-icon">✏️</span>Kiểm tra</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ PAGE 1: TỪ VỰNG ══════════════ -->
+<div id="page-vocab" class="page active">
+  <div class="page-hero">
+    <div class="hero-eyebrow">第２章 法令 / Chương 2 Pháp luật</div>
+    <div class="hero-title">Bảng từ vựng tổng hợp</div>
+    <div class="hero-sub">Tất cả từ quan trọng từ 2.1.1 đến 2.17 — cùng phiên âm và nghĩa tiếng Việt</div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num" id="total-count">0</span><div class="hstat-label">Tổng số từ</div></div>
+      <div class="hstat"><span class="hstat-num">17</span><div class="hstat-label">Bài luật</div></div>
+      <div class="hstat"><span class="hstat-num">18</span><div class="hstat-label">Con số quan trọng</div></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Tìm từ vựng... (tiếng Nhật hoặc tiếng Việt)" oninput="filterVocab()">
+      <span class="search-count" id="search-count"></span>
+    </div>
+    <div id="vocab-sections"></div>
+
+    <!-- Numbers section -->
+    <div class="section-group">
+      <div class="group-header">
+        <span class="group-num">🔢 SỐ</span>
+        <div>
+          <div class="group-title-jp">重要な数字</div>
+          <div class="group-title-vn">Các con số PHẢI nhớ cho kỳ thi</div>
+        </div>
+      </div>
+      <div class="numbers-grid">
+        <div class="num-card danger"><span class="num-val">週40H</span><div class="num-label">法定労働時間/週</div><div class="num-vn">Giờ làm tối đa/tuần</div></div>
+        <div class="num-card danger"><span class="num-val">日8H</span><div class="num-label">法定労働時間/日</div><div class="num-vn">Giờ làm tối đa/ngày</div></div>
+        <div class="num-card gold"><span class="num-val">25%↑</span><div class="num-label">通常残業割増</div><div class="num-vn">Phụ trội thêm giờ</div></div>
+        <div class="num-card gold"><span class="num-val">35%↑</span><div class="num-label">休日出勤割増</div><div class="num-vn">Phụ trội ngày nghỉ</div></div>
+        <div class="num-card"><span class="num-val">45H/月</span><div class="num-label">残業上限/月</div><div class="num-vn">Trần thêm giờ/tháng</div></div>
+        <div class="num-card"><span class="num-val">360H/年</span><div class="num-label">残業上限/年</div><div class="num-vn">Trần thêm giờ/năm</div></div>
+        <div class="num-card danger"><span class="num-val">30日前</span><div class="num-label">解雇予告</div><div class="num-vn">Thông báo sa thải</div></div>
+        <div class="num-card green"><span class="num-val">6ヶ月</span><div class="num-label">有給付与条件</div><div class="num-vn">Điều kiện hưởng phép lương</div></div>
+        <div class="num-card green"><span class="num-val">20日</span><div class="num-label">有給上限</div><div class="num-vn">Trần ngày phép/năm</div></div>
+        <div class="num-card danger"><span class="num-val">40cm↑</span><div class="num-label">作業床の幅</div><div class="num-vn">Bề rộng sàn giàn giáo</div></div>
+        <div class="num-card"><span class="num-val">50人↑</span><div class="num-label">ストレスチェック義務</div><div class="num-vn">Bắt buộc kiểm tra stress</div></div>
+        <div class="num-card danger"><span class="num-val">12ヶ月↑</span><div class="num-label">雇用保険受給条件</div><div class="num-vn">Điều kiện nhận BH việc làm</div></div>
+        <div class="num-card"><span class="num-val">3ヶ月↑</span><div class="num-label">在留資格取消リスク</div><div class="num-vn">Nguy cơ thu hồi tư cách LT</div></div>
+        <div class="num-card danger"><span class="num-val">14日前</span><div class="num-label">アスベスト届出</div><div class="num-vn">Khai báo amiăng trước</div></div>
+        <div class="num-card danger"><span class="num-val">29種</span><div class="num-label">建設業法許可業種</div><div class="num-vn">Ngành cần cấp phép XD</div></div>
+        <div class="num-card gold"><span class="num-val">32種</span><div class="num-label">建設関係技能検定</div><div class="num-vn">Kỳ thi kỹ năng XD</div></div>
+        <div class="num-card danger"><span class="num-val">60m↑</span><div class="num-label">航空障害灯設置義務</div><div class="num-vn">Bắt buộc lắp đèn hàng không</div></div>
+        <div class="num-card gold"><span class="num-val">100g↑</span><div class="num-label">ドローン登録義務</div><div class="num-vn">Bắt buộc đăng ký drone</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2: FLASHCARD ══════════════ -->
+<div id="page-flash" class="page">
+  <div class="page-hero">
+    <div class="hero-eyebrow">LUYỆN TẬP / Flashcard</div>
+    <div class="hero-title">Học qua flashcard</div>
+    <div class="hero-sub">Nhấn vào thẻ để lật xem nghĩa. Đánh dấu biết/chưa biết để theo dõi tiến độ.</div>
+  </div>
+  <div class="container">
+    <div class="fc-controls">
+      <div class="fc-filter">
+        <button class="filter-btn active" onclick="setFilter('all',this)">Tất cả</button>
+        <button class="filter-btn" onclick="setFilter('211',this)">2.1.1 Lao động</button>
+        <button class="filter-btn" onclick="setFilter('212',this)">2.1.2 An toàn</button>
+        <button class="filter-btn" onclick="setFilter('213',this)">2.1.3 Lương TT</button>
+        <button class="filter-btn" onclick="setFilter('214',this)">2.1.4 Bảo hiểm TN</button>
+        <button class="filter-btn" onclick="setFilter('215',this)">2.1.5 BH việc làm</button>
+        <button class="filter-btn" onclick="setFilter('laws',this)">2.2–2.17 Luật khác</button>
+      </div>
+      <div class="fc-progress-wrap">
+        <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-prog"></div></div>
+        <span id="fc-prog-text">0 / 0</span>
+        <button class="shuffle-btn" onclick="shuffleCards()">🔀 Xáo</button>
+      </div>
+    </div>
+
+    <div class="card-stage" id="fc-stage" onclick="flipCard()">
+      <div class="card-inner" id="fc-inner">
+        <div class="card-face card-front">
+          <div class="card-tag" id="fc-tag">TỪ VỰNG</div>
+          <div class="card-jp" id="fc-jp">—</div>
+          <div class="card-reading" id="fc-reading">—</div>
+          <div class="card-flip-hint">▶ Nhấn để xem nghĩa</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-tag">NGHĨA TIẾNG VIỆT</div>
+          <div class="card-meaning" id="fc-meaning">—</div>
+          <div class="card-hint" id="fc-hint">—</div>
+          <div class="card-flip-hint">▶ Nhấn để lật lại</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-nav">
+      <button class="nav-btn" id="fc-prev" onclick="fcNav(-1)">←</button>
+      <span class="nav-counter" id="fc-counter">1 / 1</span>
+      <button class="nav-btn" id="fc-next" onclick="fcNav(1)">→</button>
+    </div>
+
+    <div class="known-unknown">
+      <button class="ku-btn unknown" onclick="markCard(false)">✗ Chưa nhớ</button>
+      <button class="ku-btn known" onclick="markCard(true)">✓ Đã nhớ</button>
+    </div>
+    <div class="fc-score">
+      <span class="score-known">✓ Đã nhớ: <span id="fc-known">0</span></span>
+      <span class="score-unknown">✗ Chưa nhớ: <span id="fc-unknown">0</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 3: TEST ══════════════ -->
+<div id="page-test" class="page">
+  <div class="page-hero">
+    <div class="hero-eyebrow">KIỂM TRA / Test</div>
+    <div class="hero-title">Bài kiểm tra từ vựng</div>
+    <div class="hero-sub">Đề thi chỉ hỏi nghĩa — phiên âm đã có sẵn cùng từ. Chọn kiểu bài theo ý muốn!</div>
+  </div>
+  <div class="container">
+    <div class="test-header">
+      <div class="test-select">
+        <button class="tmode-btn active" onclick="setTestMode('mcq',this)">📝 Trắc nghiệm</button>
+        <button class="tmode-btn" onclick="setTestMode('fill',this)">✏️ Điền nghĩa</button>
+        <button class="tmode-btn" onclick="setTestMode('match',this)">🔗 Nối từ</button>
+      </div>
+      <div class="test-info" id="test-info">10 câu ngẫu nhiên</div>
+    </div>
+
+    <div class="test-score-bar">
+      <div class="score-display">
+        <span class="s-correct" id="t-correct">0</span>
+        <span class="s-total"> / <span id="t-total">0</span> đúng</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="t-bar" style="width:0%"></div></div>
+      <button class="act-btn primary" onclick="startTest()" style="padding:8px 18px;font-size:13px">🔄 Làm lại</button>
+    </div>
+
+    <div class="result-banner" id="result-banner">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <div class="result-score" id="result-score">0 / 0</div>
+      <div class="result-msg" id="result-msg">Tốt lắm!</div>
+    </div>
+
+    <div id="test-area"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════
+const vocabData = [
+  // 2.1.1
+  {group:'211',groupName:'2.1.1 労働基準法',groupVn:'Luật Tiêu chuẩn lao động',
+   words:[
+    {jp:'労働基準法',reading:'ろうどうきじゅんほう',meaning:'Luật Tiêu chuẩn lao động'},
+    {jp:'労働者',reading:'ろうどうしゃ',meaning:'Người lao động'},
+    {jp:'使用者',reading:'しようしゃ',meaning:'Người sử dụng lao động'},
+    {jp:'労働条件',reading:'ろうどうじょうけん',meaning:'Điều kiện lao động'},
+    {jp:'賃金',reading:'ちんぎん',meaning:'Tiền lương'},
+    {jp:'労働時間',reading:'ろうどうじかん',meaning:'Thời gian làm việc'},
+    {jp:'解雇',reading:'かいこ',meaning:'Sa thải'},
+    {jp:'強制労働',reading:'きょうせいろうどう',meaning:'Lao động cưỡng bức'},
+    {jp:'パワーハラスメント',reading:'ぱわーはらすめんと',meaning:'Quấy rối bằng quyền lực'},
+    {jp:'相談窓口',reading:'そうだんまどぐち',meaning:'Bộ phận tư vấn / tiếp nhận khiếu nại'},
+    {jp:'賠償予定',reading:'ばいしょうよてい',meaning:'Dự định đòi bồi thường'},
+    {jp:'解雇予告',reading:'かいこよこく',meaning:'Thông báo sa thải trước'},
+    {jp:'法定労働時間',reading:'ほうていろうどうじかん',meaning:'Giờ làm việc theo pháp luật'},
+    {jp:'時間外労働',reading:'じかんがいろうどう',meaning:'Làm thêm giờ / ngoài giờ'},
+    {jp:'36協定',reading:'さぶろくきょうてい',meaning:'Thỏa thuận 36 (Saburoku)'},
+    {jp:'割増賃金',reading:'わりましちんぎん',meaning:'Tiền lương phụ trội'},
+    {jp:'深夜残業',reading:'しんやざんぎょう',meaning:'Làm thêm giờ ban đêm'},
+    {jp:'年次有給休暇',reading:'ねんじゆうきゅうきゅうか',meaning:'Nghỉ phép có lương hàng năm'},
+    {jp:'付与日数',reading:'ふよにっすう',meaning:'Số ngày được cấp phép'},
+  ]},
+  // 2.1.2
+  {group:'212',groupName:'2.1.2 労働安全衛生法',groupVn:'Luật An toàn vệ sinh lao động',
+   words:[
+    {jp:'労働安全衛生法',reading:'ろうどうあんぜんえいせいほう',meaning:'Luật An toàn vệ sinh lao động'},
+    {jp:'安全第一',reading:'あんぜんだいいち',meaning:'An toàn là trên hết'},
+    {jp:'労働災害',reading:'ろうどうさいがい',meaning:'Tai nạn lao động'},
+    {jp:'墜落・転落',reading:'ついらく・てんらく',meaning:'Rơi / ngã từ cao'},
+    {jp:'高所作業',reading:'こうしょさぎょう',meaning:'Làm việc trên cao'},
+    {jp:'フルハーネス型',reading:'ふるはーねすがた',meaning:'Dây đai toàn thân (full harness)'},
+    {jp:'作業床',reading:'さぎょうゆか',meaning:'Sàn làm việc'},
+    {jp:'足場',reading:'あしば',meaning:'Giàn giáo'},
+    {jp:'熱中症',reading:'ねっちゅうしょう',meaning:'Sốc nhiệt / Say nắng'},
+    {jp:'リスクアセスメント',reading:'りすくあせすめんと',meaning:'Đánh giá rủi ro'},
+    {jp:'KY活動',reading:'けーわいかつどう',meaning:'Hoạt động dự báo nguy hiểm'},
+    {jp:'安全衛生教育',reading:'あんぜんえいせいきょういく',meaning:'Đào tạo an toàn vệ sinh'},
+    {jp:'定期健康診断',reading:'ていきけんこうしんだん',meaning:'Khám sức khỏe định kỳ'},
+    {jp:'ストレスチェック',reading:'すとれすちぇっく',meaning:'Kiểm tra mức độ căng thẳng'},
+  ]},
+  // 2.1.3
+  {group:'213',groupName:'2.1.3 最低賃金法',groupVn:'Luật Tiền lương tối thiểu',
+   words:[
+    {jp:'最低賃金',reading:'さいていちんぎん',meaning:'Tiền lương tối thiểu'},
+    {jp:'地域別最低賃金',reading:'ちいきべつさいていちんぎん',meaning:'Tiền lương tối thiểu theo vùng'},
+    {jp:'物価',reading:'ぶっか',meaning:'Vật giá / Giá cả sinh hoạt'},
+    {jp:'賃金水準',reading:'ちんぎんすいじゅん',meaning:'Mức lương'},
+    {jp:'都道府県',reading:'とどうふけん',meaning:'Tỉnh / thành phố'},
+    {jp:'罰則規定',reading:'ばっそくきてい',meaning:'Quy định xử phạt'},
+    {jp:'雇用形態',reading:'こようけいたい',meaning:'Hình thức tuyển dụng'},
+    {jp:'職種',reading:'しょくしゅ',meaning:'Ngành nghề / Chức danh'},
+  ]},
+  // 2.1.4
+  {group:'214',groupName:'2.1.4 労災保険法',groupVn:'Luật Bảo hiểm tai nạn lao động',
+   words:[
+    {jp:'労災保険',reading:'ろうさいほけん',meaning:'Bảo hiểm tai nạn lao động'},
+    {jp:'業務上災害',reading:'ぎょうむじょうさいがい',meaning:'Tai nạn trong khi làm việc'},
+    {jp:'通勤災害',reading:'つうきんさいがい',meaning:'Tai nạn trên đường đi làm'},
+    {jp:'遺族',reading:'いぞく',meaning:'Thân nhân (gia đình người đã mất)'},
+    {jp:'治療費',reading:'ちりょうひ',meaning:'Chi phí điều trị'},
+    {jp:'全額負担',reading:'ぜんがくふたん',meaning:'Chủ doanh nghiệp chịu toàn bộ phí BH'},
+    {jp:'労災かくし',reading:'ろうさいかくし',meaning:'Che giấu tai nạn lao động (vi phạm)'},
+  ]},
+  // 2.1.5
+  {group:'215',groupName:'2.1.5 雇用保険法',groupVn:'Luật Bảo hiểm việc làm',
+   words:[
+    {jp:'雇用保険',reading:'こようほけん',meaning:'Bảo hiểm việc làm'},
+    {jp:'失業等給付',reading:'しつぎょうとうきゅうふ',meaning:'Trợ cấp thất nghiệp'},
+    {jp:'基本手当',reading:'きほんてあて',meaning:'Trợ cấp cơ bản (thất nghiệp)'},
+    {jp:'離職',reading:'りしょく',meaning:'Nghỉ việc / Thôi việc'},
+    {jp:'在留資格',reading:'ざいりゅうしかく',meaning:'Tư cách lưu trú'},
+    {jp:'就職活動',reading:'しゅうしょくかつどう',meaning:'Hoạt động tìm việc làm'},
+    {jp:'特定技能外国人',reading:'とくていぎのうがいこくじん',meaning:'Người nước ngoài kỹ năng đặc định'},
+  ]},
+  // 2.2 ~ 2.17 (laws)
+  {group:'laws',groupName:'2.2〜2.17 各種法律',groupVn:'Các luật khác từ 2.2 đến 2.17',
+   words:[
+    {jp:'建設業法',reading:'けんせつぎょうほう',meaning:'Luật Xây dựng'},
+    {jp:'建築基準法',reading:'けんちくきじゅんほう',meaning:'Luật Tiêu chuẩn xây dựng'},
+    {jp:'単体規定',reading:'たんたいきてい',meaning:'Quy định cho công trình đơn lập'},
+    {jp:'集団規定',reading:'しゅうだんきてい',meaning:'Quy định cho nhóm công trình (đô thị)'},
+    {jp:'廃棄物処理法',reading:'はいきぶつしょりほう',meaning:'Luật Xử lý rác thải'},
+    {jp:'産業廃棄物',reading:'さんぎょうはいきぶつ',meaning:'Rác thải công nghiệp'},
+    {jp:'マニフェスト',reading:'まにふぇすと',meaning:'Phiếu theo dõi xử lý rác'},
+    {jp:'建設リサイクル法',reading:'けんせつりさいくるほう',meaning:'Luật Tái chế trong xây dựng'},
+    {jp:'分別',reading:'ぶんべつ',meaning:'Phân loại rác'},
+    {jp:'再資源化',reading:'さいしげんか',meaning:'Tái chế thành tài nguyên'},
+    {jp:'大気汚染防止法',reading:'たいきおせんぼうしほう',meaning:'Luật Phòng chống ô nhiễm không khí'},
+    {jp:'アスベスト',reading:'あすべすと',meaning:'Amiăng (chất gây ung thư)'},
+    {jp:'騒音規制法',reading:'そうおんきせいほう',meaning:'Luật Quy chế tiếng ồn'},
+    {jp:'振動規制法',reading:'しんどうきせいほう',meaning:'Luật Quy chế rung động'},
+    {jp:'低騒音型機械',reading:'ていそうおんがたきかい',meaning:'Máy móc ít tiếng ồn'},
+    {jp:'水質汚濁防止法',reading:'すいしつおだくぼうしほう',meaning:'Luật Phòng chống ô nhiễm nước'},
+    {jp:'消防法',reading:'しょうぼうほう',meaning:'Luật Phòng cháy chữa cháy'},
+    {jp:'消火器',reading:'しょうかき',meaning:'Bình chữa cháy'},
+    {jp:'スプリンクラー',reading:'すぷりんくらー',meaning:'Đầu phun chữa cháy tự động'},
+    {jp:'水道法',reading:'すいどうほう',meaning:'Luật Nước cấp'},
+    {jp:'下水道法',reading:'げすいどうほう',meaning:'Luật Nước thải'},
+    {jp:'ガス事業法',reading:'がすじぎょうほう',meaning:'Luật Kinh doanh khí ga'},
+    {jp:'電気事業法',reading:'でんきじぎょうほう',meaning:'Luật Kinh doanh điện'},
+    {jp:'漏電',reading:'ろうでん',meaning:'Rò điện'},
+    {jp:'感電',reading:'かんでん',meaning:'Điện giật'},
+    {jp:'電気通信事業法',reading:'でんきつうしんじぎょうほう',meaning:'Luật Viễn thông'},
+    {jp:'電波法',reading:'でんぱほう',meaning:'Luật Tần số vô tuyến'},
+    {jp:'トランシーバー',reading:'とらんしーばー',meaning:'Bộ đàm'},
+    {jp:'航空法',reading:'こうくうほう',meaning:'Luật Hàng không'},
+    {jp:'ドローン',reading:'どろーん',meaning:'Drone / Máy bay không người lái'},
+    {jp:'航空障害灯',reading:'こうくうしょうがいとう',meaning:'Đèn cảnh báo hàng không'},
+    {jp:'駐車場法',reading:'ちゅうしゃじょうほう',meaning:'Luật Bãi đỗ xe'},
+    {jp:'自治体',reading:'じちたい',meaning:'Chính quyền địa phương'},
+    {jp:'届出',reading:'とどけで',meaning:'Thông báo / Khai báo với cơ quan'},
+    {jp:'技能検定',reading:'ぎのうけんてい',meaning:'Kỳ thi kỹ năng'},
+    {jp:'技能士',reading:'ぎのうし',meaning:'Kỹ thuật viên (danh hiệu)'},
+    {jp:'CCUS',reading:'しーしーゆーえす',meaning:'Hệ thống quản lý lý lịch công nhân xây dựng'},
+  ]}
+];
+
+// ════════════════════════════════════════════════
+// ALL WORDS flat
+// ════════════════════════════════════════════════
+let allWords = [];
+vocabData.forEach(g => g.words.forEach(w => allWords.push({...w, group:g.group, groupName:g.groupName})));
+
+// ════════════════════════════════════════════════
+// PAGE SWITCH
+// ════════════════════════════════════════════════
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.htab').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if(id==='flash' && fcWords.length===0) initFlash();
+  if(id==='test') startTest();
+}
+
+// ════════════════════════════════════════════════
+// VOCAB TABLE
+// ════════════════════════════════════════════════
+function renderVocab(data) {
+  const cont = document.getElementById('vocab-sections');
+  cont.innerHTML = '';
+  let total = 0;
+  data.forEach(g => {
+    if(g.words.length===0) return;
+    total += g.words.length;
+    const div = document.createElement('div');
+    div.className = 'section-group';
+    div.innerHTML = `
+      <div class="group-header">
+        <span class="group-num">${g.groupName.split(' ')[0]}</span>
+        <div>
+          <div class="group-title-jp">${g.groupName}</div>
+          <div class="group-title-vn">${g.groupVn}</div>
+        </div>
+      </div>
+      <div class="vocab-card">
+        <table class="vocab-table">
+          <thead><tr>
+            <th>単語（từ）</th>
+            <th>読み方（phiên âm）</th>
+            <th>Nghĩa tiếng Việt</th>
+          </tr></thead>
+          <tbody>
+            ${g.words.map(w=>`<tr class="vocab-row" data-jp="${w.jp.toLowerCase()}" data-meaning="${w.meaning.toLowerCase()}">
+              <td class="cell-kanji">${w.jp}</td>
+              <td><span class="cell-reading">${w.reading}</span></td>
+              <td class="cell-meaning">${w.meaning}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    cont.appendChild(div);
+  });
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('search-count').textContent = `${total} từ`;
+}
+
+function filterVocab() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim();
+  if(!q) { renderVocab(vocabData); return; }
+  const filtered = vocabData.map(g => ({
+    ...g,
+    words: g.words.filter(w => w.jp.toLowerCase().includes(q) || w.reading.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q))
+  }));
+  const cnt = filtered.reduce((a,g)=>a+g.words.length,0);
+  document.getElementById('search-count').textContent = `${cnt} kết quả`;
+  renderVocab(filtered);
+}
+
+renderVocab(vocabData);
+
+// ════════════════════════════════════════════════
+// FLASHCARD
+// ════════════════════════════════════════════════
+let fcWords = [], fcIdx = 0, fcKnown = 0, fcUnknown = 0, fcFlipped = false, currentFilter = 'all';
+
+function initFlash(filter) {
+  currentFilter = filter || currentFilter;
+  if(currentFilter==='all') fcWords = [...allWords];
+  else fcWords = allWords.filter(w=>w.group===currentFilter);
+  fcIdx = 0; fcKnown = 0; fcUnknown = 0; fcFlipped = false;
+  document.getElementById('fc-stage').classList.remove('flipped');
+  updateFcCard();
+  updateFcScore();
+}
+
+function setFilter(f, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initFlash(f);
+}
+
+function shuffleCards() {
+  for(let i=fcWords.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcWords[i],fcWords[j]]=[fcWords[j],fcWords[i]];}
+  fcIdx=0; fcFlipped=false;
+  document.getElementById('fc-stage').classList.remove('flipped');
+  updateFcCard();
+}
+
+function updateFcCard() {
+  if(fcWords.length===0) return;
+  const w = fcWords[fcIdx];
+  document.getElementById('fc-tag').textContent = w.groupName || 'TỪ VỰNG';
+  document.getElementById('fc-jp').textContent = w.jp;
+  document.getElementById('fc-reading').textContent = w.reading;
+  document.getElementById('fc-meaning').textContent = w.meaning;
+  document.getElementById('fc-hint').textContent = w.groupName;
+  document.getElementById('fc-counter').textContent = `${fcIdx+1} / ${fcWords.length}`;
+  document.getElementById('fc-prev').disabled = fcIdx===0;
+  document.getElementById('fc-next').disabled = fcIdx===fcWords.length-1;
+  const pct = Math.round((fcIdx+1)/fcWords.length*100);
+  document.getElementById('fc-prog').style.width = pct+'%';
+  document.getElementById('fc-prog-text').textContent = `${fcIdx+1} / ${fcWords.length}`;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  document.getElementById('fc-stage').classList.toggle('flipped', fcFlipped);
+}
+
+function fcNav(dir) {
+  fcIdx = Math.max(0, Math.min(fcWords.length-1, fcIdx+dir));
+  fcFlipped = false;
+  document.getElementById('fc-stage').classList.remove('flipped');
+  updateFcCard();
+}
+
+function markCard(known) {
+  if(known) fcKnown++; else fcUnknown++;
+  updateFcScore();
+  if(fcIdx < fcWords.length-1) fcNav(1);
+}
+
+function updateFcScore() {
+  document.getElementById('fc-known').textContent = fcKnown;
+  document.getElementById('fc-unknown').textContent = fcUnknown;
+}
+
+// ════════════════════════════════════════════════
+// TEST
+// ════════════════════════════════════════════════
+let testMode = 'mcq', tCorrect = 0, tTotal = 0, tAnswered = 0;
+
+function setTestMode(m, btn) {
+  testMode = m;
+  document.querySelectorAll('.tmode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  startTest();
+}
+
+function startTest() {
+  tCorrect = 0; tAnswered = 0;
+  document.getElementById('t-correct').textContent = 0;
+  document.getElementById('t-bar').style.width = '0%';
+  document.getElementById('result-banner').classList.remove('show');
+
+  const shuffled = [...allWords].sort(()=>Math.random()-0.5);
+  let questions;
+
+  if(testMode==='mcq') {
+    tTotal = 15;
+    document.getElementById('t-total').textContent = tTotal;
+    document.getElementById('test-info').textContent = `${tTotal} câu trắc nghiệm — chọn nghĩa đúng`;
+    questions = shuffled.slice(0, tTotal);
+    renderMCQ(questions);
+  } else if(testMode==='fill') {
+    tTotal = 12;
+    document.getElementById('t-total').textContent = tTotal;
+    document.getElementById('test-info').textContent = `${tTotal} câu — gõ nghĩa tiếng Việt`;
+    questions = shuffled.slice(0, tTotal);
+    renderFill(questions);
+  } else if(testMode==='match') {
+    tTotal = 8;
+    document.getElementById('t-total').textContent = tTotal;
+    document.getElementById('test-info').textContent = `${tTotal} cặp — nối từ với nghĩa`;
+    questions = shuffled.slice(0, tTotal);
+    renderMatch(questions);
+  }
+}
+
+function updateScore(isCorrect) {
+  tAnswered++;
+  if(isCorrect) tCorrect++;
+  document.getElementById('t-correct').textContent = tCorrect;
+  document.getElementById('t-bar').style.width = Math.round(tCorrect/tTotal*100)+'%';
+  if(tAnswered >= tTotal) showResult();
+}
+
+function showResult() {
+  const pct = Math.round(tCorrect/tTotal*100);
+  const banner = document.getElementById('result-banner');
+  document.getElementById('result-score').textContent = `${tCorrect} / ${tTotal} (${pct}%)`;
+  let emoji = '😅', msg = 'Cố gắng thêm nhé!';
+  if(pct>=90){emoji='🏆';msg='Xuất sắc! Bạn đã sẵn sàng cho kỳ thi!';}
+  else if(pct>=70){emoji='🎉';msg='Tốt lắm! Ôn thêm phần chưa nhớ nhé.';}
+  else if(pct>=50){emoji='📚';msg='Khá rồi! Cần ôn thêm nữa.';}
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+  banner.classList.add('show');
+  banner.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// MCQ
+function renderMCQ(qs) {
+  const area = document.getElementById('test-area');
+  area.innerHTML = qs.map((q,i)=>{
+    const wrong = allWords.filter(w=>w.jp!==q.jp).sort(()=>Math.random()-0.5).slice(0,3);
+    const choices = [...wrong.map(w=>w.meaning), q.meaning].sort(()=>Math.random()-0.5);
+    return `<div class="q-card" id="qcard-${i}">
+      <div class="q-num">CÂU ${i+1} / ${qs.length} — ${q.groupName}</div>
+      <div class="q-word">${q.jp}</div>
+      <div class="q-reading">${q.reading}</div>
+      <div class="q-choices">
+        ${choices.map(c=>`<button class="q-choice" onclick="answerMCQ(this,'${c.replace(/'/g,"\\'")}','${q.meaning.replace(/'/g,"\\'")}',${i})">${c}</button>`).join('')}
+      </div>
+      <div class="q-feedback" id="qfb-${i}"></div>
+    </div>`;
+  }).join('');
+}
+
+function answerMCQ(btn, chosen, correct, idx) {
+  const card = document.getElementById('qcard-'+idx);
+  card.querySelectorAll('.q-choice').forEach(b=>b.disabled=true);
+  const fb = document.getElementById('qfb-'+idx);
+  const isOk = chosen === correct;
+  btn.classList.add(isOk ? 'correct' : 'wrong');
+  if(!isOk) {
+    card.querySelectorAll('.q-choice').forEach(b=>{
+      if(b.textContent.trim()===correct) b.classList.add('correct');
+    });
+  }
+  fb.className = 'q-feedback show ' + (isOk?'ok':'no');
+  fb.textContent = isOk ? '✓ Chính xác!' : `✗ Đáp án đúng: ${correct}`;
+  updateScore(isOk);
+}
+
+// FILL
+function renderFill(qs) {
+  const area = document.getElementById('test-area');
+  area.innerHTML = qs.map((q,i)=>`
+    <div class="fill-q" id="fillq-${i}">
+      <div class="q-num">CÂU ${i+1} / ${qs.length}</div>
+      <div class="fill-word">${q.jp}</div>
+      <div class="fill-reading">${q.reading}</div>
+      <div class="fill-input-row">
+        <input class="fill-input" id="fill-inp-${i}" placeholder="Nhập nghĩa tiếng Việt..." onkeydown="if(event.key==='Enter')checkFill(${i},'${q.meaning.replace(/'/g,"\\'")}')">
+        <button class="check-btn" onclick="checkFill(${i},'${q.meaning.replace(/'/g,"\\'")}')">Kiểm tra</button>
+      </div>
+      <div class="fill-answer" id="fill-ans-${i}"></div>
+    </div>`).join('');
+}
+
+function checkFill(i, correct) {
+  const inp = document.getElementById('fill-inp-'+i);
+  if(inp.disabled) return;
+  const val = inp.value.trim().toLowerCase();
+  const cor = correct.toLowerCase();
+  // flexible check: contains key words
+  const keyWords = cor.replace(/[\/\(\)]/g,' ').split(/\s+/).filter(w=>w.length>2);
+  const isOk = keyWords.some(k => val.includes(k)) || val.includes(cor.slice(0,6));
+  inp.disabled = true;
+  inp.classList.add(isOk ? 'ok' : 'no');
+  const ans = document.getElementById('fill-ans-'+i);
+  ans.className = 'fill-answer show ' + (isOk?'ok':'no');
+  ans.textContent = isOk ? `✓ Tốt! Đáp án: ${correct}` : `✗ Đáp án: ${correct}`;
+  updateScore(isOk);
+}
+
+// MATCH
+let matchSelected = null, matchPairs = [], matchDone = 0;
+
+function renderMatch(qs) {
+  matchPairs = qs; matchSelected = null; matchDone = 0;
+  const jps = [...qs].sort(()=>Math.random()-0.5);
+  const vns = [...qs].sort(()=>Math.random()-0.5);
+  const area = document.getElementById('test-area');
+  area.innerHTML = `
+    <div class="match-game">
+      <div>
+        <h3>Từ tiếng Nhật</h3>
+        ${jps.map(q=>`<div class="match-item jp-item" data-jp="${q.jp}" data-type="jp" onclick="selectMatch(this)">${q.jp}<br><small style="font-size:11px;opacity:0.6;font-family:monospace">${q.reading}</small></div>`).join('')}
+      </div>
+      <div>
+        <h3>Nghĩa tiếng Việt</h3>
+        ${vns.map(q=>`<div class="match-item" data-jp="${q.jp}" data-type="vn" onclick="selectMatch(this)">${q.meaning}</div>`).join('')}
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn secondary" onclick="startTest()">🔄 Làm lại</button>
+    </div>`;
+}
+
+function selectMatch(el) {
+  if(el.classList.contains('matched-ok')) return;
+  if(!matchSelected) {
+    if(el.classList.contains('selected')) { el.classList.remove('selected'); return; }
+    document.querySelectorAll('.match-item.selected').forEach(e=>e.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected = el;
+  } else {
+    if(el === matchSelected) { el.classList.remove('selected'); matchSelected = null; return; }
+    if(el.dataset.type === matchSelected.dataset.type) {
+      matchSelected.classList.remove('selected');
+      el.classList.add('selected');
+      matchSelected = el;
+      return;
+    }
+    const jpEl = matchSelected.dataset.type==='jp' ? matchSelected : el;
+    const vnEl = matchSelected.dataset.type==='vn' ? matchSelected : el;
+    const isOk = jpEl.dataset.jp === vnEl.dataset.jp;
+    if(isOk) {
+      jpEl.classList.remove('selected'); vnEl.classList.remove('selected');
+      jpEl.classList.add('matched-ok'); vnEl.classList.add('matched-ok');
+      jpEl.innerHTML += ' ✓'; vnEl.innerHTML += ' ✓';
+      matchDone++;
+      updateScore(true);
+    } else {
+      jpEl.classList.add('matched-wrong'); vnEl.classList.add('matched-wrong');
+      setTimeout(()=>{ jpEl.classList.remove('selected','matched-wrong'); vnEl.classList.remove('selected','matched-wrong'); },800);
+      updateScore(false);
+    }
+    matchSelected = null;
+  }
+}
+</script>
+</body>
+</html>
